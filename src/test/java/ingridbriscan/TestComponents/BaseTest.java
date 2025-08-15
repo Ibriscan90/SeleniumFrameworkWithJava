@@ -29,6 +29,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ingridbriscan.pageObjects.LandingPage;
 import io.github.bonigarcia.wdm.WebDriverManager;
+import java.io.InputStream;
 
 public class BaseTest {
 	
@@ -40,8 +41,19 @@ public class BaseTest {
 	{
 		ChromeOptions options = new ChromeOptions();
 		Properties prop = new Properties();
-		FileInputStream fis = new FileInputStream(System.getProperty("user.dir")+"\\src\\main\\java\\ingridbriscan\\Resources\\GlobalData.properties");
-		prop.load(fis);
+		// Try classpath first: place GlobalData.properties under src/main/resources/ingridbriscan/Resources/
+		try (InputStream is = getClass().getClassLoader().getResourceAsStream("ingridbriscan/Resources/GlobalData.properties")) {
+			if (is != null) {
+				prop.load(is);
+			} else {
+				// Fallback for legacy layout, build a cross-platform path
+				try (FileInputStream fis = new FileInputStream(
+						System.getProperty("user.dir") + File.separator + "src" + File.separator + "main" + File.separator + "java"
+								+ File.separator + "ingridbriscan" + File.separator + "Resources" + File.separator + "GlobalData.properties")) {
+					prop.load(fis);
+				}
+			}
+		}
 		
 		String browserName = System.getProperty("browser")!=null ? System.getProperty("browser") :prop.getProperty("browser");
 		
@@ -102,9 +114,9 @@ public class BaseTest {
 		DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("ddMMyyyy_HHmm");
 		String formattedDateTime = currentDateTime.format(myFormatObj);
 		
-		File file = new File(System.getProperty("user.dir") + "//reports//" + testCaseName + formattedDateTime + ".png");
+		File file = new File(System.getProperty("user.dir") + File.separator + "reports" + File.separator + testCaseName + formattedDateTime + ".png");
 		FileUtils.copyFile(source, file);
-		return System.getProperty("user.dir") + "//reports//" + testCaseName + ".png";
+		return file.getAbsolutePath();
 				
 	}
 	
