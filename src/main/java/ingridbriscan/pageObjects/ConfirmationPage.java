@@ -9,7 +9,7 @@ import ingridbriscan.AbstractComponents.AbstractComponents;
 
 public class ConfirmationPage extends AbstractComponents {
 	
-
+    CheckoutPage cp;
 	WebDriver driver;
 
 	public ConfirmationPage(WebDriver driver) {
@@ -26,8 +26,9 @@ public class ConfirmationPage extends AbstractComponents {
 	//extract confirmation message from popup
 	public String getConfirmationMessage()
 	{
-		CheckoutPage cp = new CheckoutPage(driver);	
-		return confirmationMessage.getText();
-	}
+		cp = new CheckoutPage(driver);
+		//return confirmationMessage.getText();
+        return getVisibleText(confirmationMessage);
+    }
 
 }

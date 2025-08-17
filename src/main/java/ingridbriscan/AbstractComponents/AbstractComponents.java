@@ -2,9 +2,11 @@ package ingridbriscan.AbstractComponents;
 
 import java.time.Duration;
 
+import com.aventstack.extentreports.util.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.TimeoutException; // added
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -30,17 +32,34 @@ public class AbstractComponents {
 	@FindBy(css = "[routerlink*='myorders']")
 	WebElement orderHeader;
 
+    @FindBy(xpath="//button[normalize-space()='Sign Out']")
+    WebElement signOutButton;
+
+    public boolean isSignOutVisible() {
+        try {
+            waitForWebElementToAppear(signOutButton);
+            return signOutButton.isDisplayed();
+        } catch (TimeoutException e) {
+            return false;
+        }
+    }
+
+    // convenience: click shared Sign Out button
+    public void clickSignOut() {
+        waitForWebElementToAppear(signOutButton);
+        signOutButton.click();
+    }
 
 	public void waitForElementToAppear(By findBy) {
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
 		wait.until(ExpectedConditions.visibilityOfElementLocated(findBy));
 
 	}
 	
 	public void waitForWebElementToAppear(WebElement findBy) {
 
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));
 		wait.until(ExpectedConditions.visibilityOf(findBy));
 
 	}
@@ -65,5 +84,32 @@ public class AbstractComponents {
 //		wait.until(ExpectedConditions.invisibilityOf(ele));
 
 	}
+
+    // Universal helper: wait for visibility and get text
+    protected String getVisibleText(WebElement element) {
+        waitForWebElementToAppear(element);
+        return element.getText();
+    }
+
+    // Optional overload if you prefer passing a By
+    protected String getVisibleText(By locator) {
+        waitForElementToAppear(locator);
+        return driver.findElement(locator).getText();
+    }
+
+    protected void clearFieldAndEnterData(WebElement element, String data)
+    {
+        element.clear();
+        element.sendKeys(data);
+    }
+
+    protected void clickOnButton(WebElement element)
+    {
+        waitForWebElementToAppear(element);
+        element.click();
+    }
+
+
+
 
 }

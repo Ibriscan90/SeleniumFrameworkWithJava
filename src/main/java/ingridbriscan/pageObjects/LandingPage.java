@@ -1,6 +1,6 @@
 package ingridbriscan.pageObjects;
 
-import org.openqa.selenium.By;
+import ingridbriscan.DTO.RegistrationDataProvider;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -20,9 +20,6 @@ public class LandingPage extends AbstractComponents{
 		PageFactory.initElements(driver, this);
 		
 	}
-		
-	//WebElement userEmails = driver.findElement(By.id("userEmail"));
-	//PageFactory
 	
 	@FindBy(id="userEmail")
 	private WebElement userEmail;
@@ -36,8 +33,18 @@ public class LandingPage extends AbstractComponents{
 	@FindBy(css="[class*='flyInOut']")
 	private WebElement errorMessage;
 
+    @FindBy(css=".forgot-password-link")
+    private WebElement forgotPasswordLink;
 
-	//log into application and return product catalogue page
+    @FindBy(css=".login-wrapper-footer-text")
+    private WebElement registerLink;
+
+    @FindBy(css = "[class*='flyInOut']")
+    private WebElement logoutMessage;
+
+
+
+    //log into application and return product catalogue page
 	public ProductCatalogue loginApplication(String email,String password)
 	{
 		userEmail.sendKeys(email);
@@ -51,29 +58,56 @@ public class LandingPage extends AbstractComponents{
 	//get error message popup text
 	public String getErrorMessage()
 	{
-		waitForWebElementToAppear(errorMessage);
-		return errorMessage.getText();
+		//waitForWebElementToAppear(errorMessage);
+		//return errorMessage.getText();
+        return getVisibleText(errorMessage);
 	}
+
+    public String getLogoutMessage()
+    {
+        //waitForWebElementToAppear(errorMessage);
+        //return errorMessage.getText();
+        return getVisibleText(logoutMessage);
+    }
 	
 	//go to website
 	public void goTo()
 	{
-		driver.get("https://rahulshettyacademy.com/client");
+		driver.get("https://rahulshettyacademy.com/client/");
 	}
-	
-	
-	
-	
-	
-	
-	
-	
 
-	
-	
-	
-	
-	
-	
-	
+    public boolean isAtLandingPage() {
+        waitForWebElementToAppear(userEmail);
+        return userEmail.isDisplayed() && submit.isDisplayed();
+    }
+
+    // verify both email and password inputs are empty
+    public boolean areCredentialsEmpty() {
+        waitForWebElementToAppear(userEmail);
+        waitForWebElementToAppear(passwordEle);
+        String emailVal = userEmail.getAttribute("value");
+        String passVal = passwordEle.getAttribute("value");
+        return (emailVal == null || emailVal.isEmpty()) && (passVal == null || passVal.isEmpty());
+    }
+
+    public RegisterPage clickForgotPasswordLink() {
+        waitForWebElementToAppear(forgotPasswordLink);
+        forgotPasswordLink.click();
+        return new RegisterPage(driver);
+    }
+
+    public RegisterPage clickRegisterLink() {
+        waitForWebElementToAppear(registerLink);
+        registerLink.click();
+        return new RegisterPage(driver);
+    }
+
+
+    public RegisterPage clickRegisterLink(RegistrationDataProvider provider) {
+        waitForWebElementToAppear(registerLink);
+        registerLink.click();
+        return new RegisterPage(driver).setDataProvider(provider);
+    }
+
+
 }

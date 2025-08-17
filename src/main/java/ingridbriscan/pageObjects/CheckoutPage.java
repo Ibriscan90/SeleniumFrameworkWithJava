@@ -22,7 +22,7 @@ public class CheckoutPage extends AbstractComponents {
     public CheckoutPage(WebDriver driver) {
         super(driver);
         this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
@@ -63,7 +63,7 @@ public class CheckoutPage extends AbstractComponents {
     public ConfirmationPage submitOrder() {
         waitForAnyOverlayToDisappear();
         WebElement clickable = wait.until(ExpectedConditions.elementToBeClickable(submit));
-        scrollIntoViewCenter(clickable);
+        //scrollIntoViewCenter(clickable);
         clickWithRetry(clickable, 3);
         return new ConfirmationPage(driver);
     }

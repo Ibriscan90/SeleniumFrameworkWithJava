@@ -1,6 +1,6 @@
 Feature: Error Validations
 
-@Regression
+@ErrorValidations
 Scenario Outline: Negative test of submitting an order
 Given I landed on the Ecommerce page
 When Logged in with <email> and <password>

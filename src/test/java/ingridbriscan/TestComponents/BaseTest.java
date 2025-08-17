@@ -64,6 +64,7 @@ public class BaseTest {
 			if(browserName.contains("headless"))
 			{
 				options.addArguments("headless");
+                driver.manage().window().setSize(new Dimension(1920,1080));
 						
 			}
 			driver = new ChromeDriver(options);
@@ -83,8 +84,7 @@ public class BaseTest {
 			driver = new EdgeDriver();
 		}
 		
-		//driver.manage().window().maximize();
-		driver.manage().window().setSize(new Dimension(1920,1080));
+		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
 		
 		return driver;
@@ -111,7 +111,7 @@ public class BaseTest {
 		TakesScreenshot ts = (TakesScreenshot) driver;
 		File source = ts.getScreenshotAs(OutputType.FILE);
 		LocalDateTime currentDateTime = LocalDateTime.now();
-		DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("ddMMyyyy_HHmm");
+		DateTimeFormatter myFormatObj = DateTimeFormatter.ofPattern("ddMMyyyy_HHmmss");
 		String formattedDateTime = currentDateTime.format(myFormatObj);
 		
 		File file = new File(System.getProperty("user.dir") + File.separator + "reports" + File.separator + testCaseName + formattedDateTime + ".png");
